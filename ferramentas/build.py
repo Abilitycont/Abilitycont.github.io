@@ -132,7 +132,8 @@ def grava(nome, var, obj):
         f.write('window.' + var + '=' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + ';\n')
 grava('ncm.js', 'DADOS_NCM', {'hier': hier, 'itens': ncm_saida})
 grava('nbs.js', 'DADOS_NBS', nbs_saida)
-grava('regras.js', 'DADOS_REGRAS', {'anexos': anexos_saida, 'regras': regras_saida, 'is': [[s['d'], s['obs'], rg.IS[k][1], rg.IS[k][2], is_qtd[k]] for k, s in enumerate(IS)], 'is_ressalva': rg.IS_RESSALVA, 'classes': cls_saida, 'meta': meta})
+grava('regras.js', 'DADOS_REGRAS', {'anexos': anexos_saida, 'regras': regras_saida, 'is': [[s['d'], s['obs'], rg.IS[k][1], rg.IS[k][2], is_qtd[k]] for k, s in enumerate(IS)], 'is_ressalva': rg.IS_RESSALVA, 'is_aliq_ato': rg.IS_ALIQ_ATO,
+                                              'is_aliq': [[[[dig(p) for p in f[0]], f[1], f[2]] for f in g] for g in rg.IS_ALIQ], 'classes': cls_saida, 'meta': meta})
 print(json.dumps(meta, ensure_ascii=False, indent=1))
 for f in os.listdir(os.path.join(SITE, 'dados')):
     print(f, os.path.getsize(os.path.join(SITE, 'dados', f)))

@@ -485,3 +485,26 @@ IS = [
     ('Bens minerais', ['2601', '2709.00.10', '2711.11.00', '2711.21.00'], [], ''),
 ]
 IS_RESSALVA = 'Ressalvados veículos, aeronaves e embarcações com características técnicas específicas para uso operacional das Forças Armadas ou dos órgãos de Segurança Pública.'
+
+# Alíquotas do IS para 2027 — MP nº 1.399, de 4/11/2026 (Anexos I, IV e V), efeitos a partir de 02/02/2027.
+# Uma lista por grupo do IS acima (mesma ordem): (prefixos NCM em que a faixa se aplica — vazio = todo o grupo, descrição, alíquota)
+IS_ALIQ_ATO = 'MP nº 1.399/2026 (efeitos a partir de 02/02/2027; ainda pendente de conversão em lei)'
+IS_ALIQ = [
+    [([], 'Alíquota-base de 6,3% mais ajustes (propulsão, eficiência energética, potência, segurança e reciclabilidade), multiplicada pelo fator de conversão 1,21', 'Variável')],
+    [([], 'Alíquota-base de 3,9% mais ajustes, multiplicada pelo fator 1,21. Caminhões não pagam; picapes pagam', 'Variável')],
+    [([], 'Aeronaves da posição 88.02, exceto 8802.60.00', '6,8%')],
+    [(['8903.3'], 'Barcos a motor da subposição 8903.3', '12,0%'),
+     ([], 'Demais embarcações de recreio ou esporte, a motor, da posição 89.03', '7,8%')],
+    [(['2402.20.00', '2402.10.00'], 'Cigarros (2402.20.00, exceto Ex 01) e cigarrilhas (Ex 01 do 2402.10.00)', '66,7% + R$ 3,50 por vintena'),
+     ([], 'Demais produtos fumígenos das posições 24.01 a 24.04', '37,5%')],
+    [(['2203'], 'Cervejas de malte', '4,2%'),
+     (['2204', '2206'], 'Vinhos (22.04) e bebidas da posição 22.06 em geral', '8,0%'),
+     (['2204.21.00', '2204.22.11', '2204.22.19', '2204.29.10'], 'Se for vinho da madeira, do porto ou de xerez', '16,0%'),
+     (['2206.00.90'], 'Se o teor alcoólico for superior a 14%', '16,0%'),
+     (['2205'], 'Vermutes e demais bebidas da posição 22.05', '12,0%'),
+     (['2208.90.00'], 'Bebidas refrescantes com teor alcoólico inferior a 8%', '16,0%'),
+     (['2208.40.00'], 'Rum e aguardentes de cana (cachaça), exceto as obtidas do melaço', '20,0%'),
+     (['2208'], 'Demais bebidas da posição 22.08 (destilados)', '24,0%')],
+    [([], 'Bebidas açucaradas do código 2202.10.00', '2,6%')],
+    [([], 'Bens minerais extraídos: alíquota reduzida a zero até 31/12/2027 (art. 6º, III, "a", 3, da MP)', '0%')],
+]

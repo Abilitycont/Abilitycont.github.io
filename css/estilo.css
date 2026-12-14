@@ -258,6 +258,15 @@ details[open] .seta { transform:rotate(180deg) }
 a.chip:hover { background:var(--ouro); color:#fff; border-color:var(--ouro) }
 .chip.off { color:var(--fraco); background:var(--realce); border-color:var(--borda); text-decoration:line-through }
 
+/* alíquotas do Imposto Seletivo */
+.is-aliq { display:flex; flex-direction:column; margin:10px 0 8px; border:1px solid var(--vermelho-borda); border-radius:8px; overflow:hidden; background:var(--superficie) }
+.is-aliq > div { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:8px 12px; border-bottom:1px solid var(--borda); font-size:13px }
+.is-aliq > div:last-child { border-bottom:0 }
+.is-aliq span { color:var(--texto) }
+.is-aliq b { color:var(--vermelho); white-space:nowrap; font-variant-numeric:tabular-nums }
+.nota.is small { display:block; color:var(--suave); font-size:12px }
+.anx-item .is-aliq { margin:4px 0 8px }
+
 /* barra inferior (celular) */
 .nav-baixo { display:none }
 

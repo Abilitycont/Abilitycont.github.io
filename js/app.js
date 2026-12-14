@@ -8,8 +8,10 @@
   var ANX = RG.anexos, REG = RG.regras;
   var CLS = {}; RG.classes.forEach(function (c) { CLS[c.c] = c; });
 
-  // alíquota de referência da CBS de 2027 (Calculadora oficial — dados abertos); editável no simulador
-  var REF_CBS = 11.3;
+  // alíquota de referência da CBS de 2027 — Resolução do Senado Federal nº 61/2026 (DOU 11/12/2026).
+  // Em 2027 a alíquota aplicada é a referência − 0,1 p.p. (art. 347 da LC 214/2025) = 10,4%.
+  var REF_CBS = 10.5;
+  var ATO_CBS = 'Resolução do Senado Federal nº 61/2026';
 
   /* ---------------- utilitários ---------------- */
   var $ = function (s, el) { return (el || document).querySelector(s); };
@@ -144,7 +146,8 @@
     var cbs27 = (REF_CBS - 0.1) * f, ibs27 = 0.1 * f;
     var lin = [
       ['2026', pct(0.9 * f), pct(0.1 * f), 'Integral', 'Ano de teste (arts. 343, 346 e 348): recolhimento dispensado para quem cumprir as obrigações acessórias; se recolhido, compensa com PIS/Cofins. Não se aplica ao Simples Nacional.'],
-      ['2027 e 2028', pct(cbs27), pct(ibs27), 'Integral', 'CBS: referência de ' + pct(REF_CBS, 1) + ' − 0,1 p.p.' + (red ? ', com redução de ' + red + '%' : '') + ' (art. 347). IBS: 0,05% estadual + 0,05% municipal (art. 344). PIS e Cofins extintos.' + (ehIS ? ' Imposto Seletivo passa a incidir.' : '')],
+      ['2027', pct(cbs27), pct(ibs27), 'Integral', 'CBS: referência de ' + pct(REF_CBS, 1) + ' (' + ATO_CBS + ') − 0,1 p.p. = ' + pct(REF_CBS - 0.1, 1) + (red ? ', com redução de ' + red + '%' : '') + ' (art. 347). IBS: 0,05% estadual + 0,05% municipal (art. 344). PIS e Cofins extintos.' + (ehIS ? ' Imposto Seletivo a partir de 02/02/2027 (MP 1.399/2026).' : '')],
+      ['2028', 'Referência − 0,1 p.p.' + (red ? ' −' + red + '%' : ''), pct(ibs27), 'Integral', 'A alíquota de referência da CBS de 2028 ainda será fixada pelo Senado. IBS continua em 0,1% (art. 344).'],
       ['2029', 'Referência' + (red ? ' −' + red + '%' : ''), 'A fixar' + (red ? ' −' + red + '%' : ''), '90%', 'ICMS e ISS reduzidos a 90% das alíquotas; IBS cresce na mesma proporção.'],
       ['2030', 'Referência' + (red ? ' −' + red + '%' : ''), 'A fixar' + (red ? ' −' + red + '%' : ''), '80%', ''],
       ['2031', 'Referência' + (red ? ' −' + red + '%' : ''), 'A fixar' + (red ? ' −' + red + '%' : ''), '70%', ''],
@@ -155,7 +158,17 @@
     return '<div class="tabela-wrap"><table class="tabela cards"><thead><tr><th>Ano</th><th>CBS</th><th>IBS</th><th>ICMS / ISS</th><th>Observação</th></tr></thead><tbody>' +
       lin.map(function (l) { return '<tr><td class="m titulo-card">' + l[0] + '</td><td class="n" data-l="CBS">' + l[1] + '</td><td class="n" data-l="IBS">' + l[2] + '</td><td data-l="ICMS / ISS">' + l[3] + '</td><td class="obs">' + (l[4] ? '<small>' + esc(l[4]) + '</small>' : '') + '</td></tr>'; }).join('') +
       '</tbody></table></div>' +
-      '<p class="dica">As alíquotas de referência de 2029 em diante ainda serão fixadas por resolução do Senado Federal. "Referência" e "A fixar" indicam que o percentual ainda não foi publicado; a redução do produto continua valendo sobre ele. A redução de ICMS e ISS segue o art. 128 do ADCT (EC 132/2023).</p>';
+      '<p class="dica">A alíquota de referência da CBS de 2027 foi fixada em ' + pct(REF_CBS, 1) + ' pela ' + ATO_CBS + ' (DOU de 11/12/2026). Nas compras da administração pública direta, autarquias e fundações há redutor de 39,7% sobre a CBS. As alíquotas de referência de 2028 em diante ainda serão fixadas por resolução do Senado Federal. "Referência" e "A fixar" indicam que o percentual ainda não foi publicado; a redução do produto continua valendo sobre ele. A redução de ICMS e ISS segue o art. 128 do ADCT (EC 132/2023).</p>';
+  }
+
+  // faixas de alíquota do IS (MP 1.399/2026) aplicáveis a um NCM
+  function faixasIS(isI, c) {
+    var g = RG.is_aliq[isI] || [];
+    var esp = g.filter(function (f) { return f[0].length && f[0].some(function (p) { return c.indexOf(p) === 0; }); });
+    var ger = g.filter(function (f) { return !f[0].length; });
+    if (!esp.length) return ger;
+    if (esp.some(function (f) { return /Ex 01|^Se /.test(f[1]); })) return esp.concat(ger);
+    return esp;
   }
 
   function blocoEnquadramentos(e) {
@@ -217,7 +230,10 @@
       '</div>';
     if (isI != null && isI >= 0) {
       var s = RG.is[isI];
-      h += '<div class="nota is"><b>Imposto Seletivo (Anexo XVII da LC 214/2025):</b> ' + esc(s[0]) + '. ' + esc(s[1]) + (isI <= 3 ? ' ' + esc(RG.is_ressalva) : '') + ' Incide a partir de 2027.</div>';
+      var fx = faixasIS(isI, c);
+      h += '<div class="nota is"><b>Imposto Seletivo (Anexo XVII da LC 214/2025):</b> ' + esc(s[0]) + '. ' + esc(s[1]) + (isI <= 3 ? ' ' + esc(RG.is_ressalva) : '') +
+        '<div class="is-aliq">' + fx.map(function (f) { return '<div><span>' + esc(f[1]) + '</span><b>' + esc(f[2]) + '</b></div>'; }).join('') + '</div>' +
+        '<small>Alíquotas de 2027: ' + esc(RG.is_aliq_ato) + '.</small></div>';
     }
     h += '<h3 class="secao">Enquadramento na LC 214/2025</h3>' + blocoEnquadramentos(e);
     if (e.length > 1) h += '<p class="dica">Mais de um enquadramento possível: o primeiro (destacado) é o mais favorável. Os demais dependem de condições do próprio item, como destinação, uso ou requisitos da legislação específica.</p>';
@@ -463,9 +479,11 @@
           '<div class="anx-tit"><span class="anx-num">Anexo XVII</span><b>Bens sujeitos ao Imposto Seletivo</b></div>' +
           '<div class="anx-meta"><span class="tag is">Imposto Seletivo</span><span>A partir de 2027</span><span>' + isVis.length + ' grupos · ' + isVis.reduce(function (s, x) { return s + x[4]; }, 0) + ' NCM</span></div>' +
           '<svg class="ic seta" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="anx-itens">' +
-          '<p class="var">' + esc(RG.is_ressalva) + '</p>' +
+          '<p class="var">Alíquotas de 2027: ' + esc(RG.is_aliq_ato) + '. ' + esc(RG.is_ressalva) + '</p>' +
           isVis.map(function (s) {
+            var gi = RG.is.indexOf(s);
             return '<div class="anx-item"><span class="anx-it">IS</span><div><p>' + esc(s[0]) + (s[1] ? ' — ' + esc(s[1]) : '') + '</p>' +
+              '<div class="is-aliq">' + (RG.is_aliq[gi] || []).map(function (f) { return '<div><span>' + esc(f[1]) + '</span><b>' + esc(f[2]) + '</b></div>'; }).join('') + '</div>' +
               '<div class="chips">' + s[2].map(function (c) { return linkCodigo(c, false); }).join('') + '</div>' +
               (s[3].length ? '<div class="chips exc"><span>Exceto:</span>' + s[3].map(function (c) { return '<span class="chip off">' + esc(c) + '</span>'; }).join('') + '</div>' : '') +
               '</div><span class="anx-qtd">' + s[4] + '<small>NCM</small></span></div>';

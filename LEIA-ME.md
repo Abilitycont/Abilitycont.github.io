@@ -25,7 +25,8 @@ Site estático (HTML, CSS e JavaScript), sem servidor nem banco de dados. Funcio
 - Lista NBS e classificações tributárias: Calculadora de Tributos da Receita Federal, dados abertos (versão 1.7.3, base V0074).
 - Tabela CST/cClassTrib: IT 2025.002 v1.71 (Portal da Conformidade Fácil / SVRS).
 - Anexos I a XV e XVII e arts. 133, 147, 343 a 348: LC 214/2025, texto compilado do Planalto, com as alterações da LC 227/2026 (o Anexo XIV foi revogado).
-- Alíquota de referência da CBS de 2027 (11,3%): Calculadora oficial (dados abertos). Ela pode ser ajustada no simulador.
+- Alíquota de referência da CBS de 2027: 10,5% (Resolução do Senado Federal nº 61/2026, DOU de 11/12/2026); em 2027 a CBS cobrada é 10,4% (art. 347 da LC 214). Fica em `js/app.js` (`REF_CBS`) e nos campos dos simuladores.
+- Alíquotas do Imposto Seletivo de 2027: MP nº 1.399/2026 (efeitos a partir de 02/02/2027), em `ferramentas/regras.py` (`IS_ALIQ`).
 
 ## Atualizar os dados
 
@@ -41,4 +42,4 @@ python -I ferramentas\build.py ferramentas .
 
 - O enquadramento é feito pelo código: itens com condições (destinação, registro na Anvisa, "em conformidade com a legislação específica" etc.) aparecem como possíveis, e a classificação final fica a cargo da empresa.
 - Reduções por atividade ou prestador (profissões intelectuais, hotelaria, bares e restaurantes etc.) aparecem como lista de referência na consulta de NBS, sem vínculo automático com o código.
-- As alíquotas de 2029 em diante ainda dependem de resolução do Senado. O site mostra "a fixar" em vez de estimar.
+- As alíquotas de referência de 2028 em diante ainda dependem de resolução do Senado. O site mostra "a fixar" em vez de estimar.
