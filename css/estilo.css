@@ -8,7 +8,12 @@
   --borda:#e6e1d7; --borda-forte:#d4ccbe;
   --tinta:#16130e; --texto:#2b261f; --suave:#625a4f; --fraco:#8e8579;
   --ouro:#8f6a37; --ouro-forte:#76552a; --ouro-fundo:#f6efe3; --ouro-borda:#dcc7a4;
-  --hero-1:#1b1610; --hero-2:#2a2117; --hero-texto:#f4efe7; --hero-suave:#c9bca8; --hero-ouro:#d9b98a;
+  /* abertura e rodapé — tema claro */
+  --hero-1:#fcfaf6; --hero-2:#f3ece0; --hero-brilho:rgba(180,138,82,.16); --hero-texto:#2b261f; --hero-titulo:#16130e;
+  --hero-suave:#625a4f; --hero-ouro:#8f6a37; --hero-linha:rgba(22,19,14,.09);
+  --chip-fundo:#ffffff; --chip-borda:#e2d8c8; --chip-hover:#16130e; --filtro-ativo:#ffffff;
+  --busca-borda:#e2d8c8; --busca-sombra:0 10px 30px rgba(90,66,30,.10);
+  --rod-fundo:#f1ebe1; --rod-texto:#625a4f; --rod-titulo:#16130e; --rod-base:#8e8579; --rod-linha:rgba(22,19,14,.09);
   --verde:#17734a; --verde-fundo:#e9f5ee; --verde-borda:#b9dcc8;
   --azul:#24519e; --azul-fundo:#edf2fb; --azul-borda:#c3d3ee;
   --ambar:#8a5a07; --ambar-fundo:#fcf4e2; --ambar-borda:#ecd4a0;
@@ -24,7 +29,11 @@
   --borda:#2a2620; --borda-forte:#3a342b;
   --tinta:#fbf8f3; --texto:#e9e3d9; --suave:#b0a797; --fraco:#82796b;
   --ouro:#d6b483; --ouro-forte:#e5c79b; --ouro-fundo:rgba(214,180,131,.10); --ouro-borda:rgba(214,180,131,.38);
-  --hero-1:#0f0d0a; --hero-2:#1c1711; --hero-texto:#f6f1e9; --hero-suave:#b9ad9a; --hero-ouro:#d9b98a;
+  --hero-1:#0f0d0a; --hero-2:#1c1711; --hero-brilho:rgba(217,185,138,.22); --hero-texto:#f6f1e9; --hero-titulo:#ffffff;
+  --hero-suave:#b9ad9a; --hero-ouro:#d9b98a; --hero-linha:rgba(255,255,255,.1);
+  --chip-fundo:rgba(255,255,255,.06); --chip-borda:rgba(255,255,255,.18); --chip-hover:#ffffff; --filtro-ativo:#1b1610;
+  --busca-borda:var(--borda-forte); --busca-sombra:0 12px 32px rgba(0,0,0,.28);
+  --rod-fundo:#0f0d0a; --rod-texto:#b9ad9a; --rod-titulo:#ffffff; --rod-base:#8a7f6e; --rod-linha:rgba(255,255,255,.08);
   --verde:#62cf98; --verde-fundo:rgba(98,207,152,.10); --verde-borda:rgba(98,207,152,.32);
   --azul:#8db2ff; --azul-fundo:rgba(141,178,255,.10); --azul-borda:rgba(141,178,255,.32);
   --ambar:#f0bb64; --ambar-fundo:rgba(240,187,100,.10); --ambar-borda:rgba(240,187,100,.34);
@@ -70,18 +79,18 @@ code { font-family:var(--mono); font-size:12.5px; padding:1px 6px; border-radius
 
 /* ---------- abertura (hero) ---------- */
 .hero { position:relative; overflow:hidden; color:var(--hero-texto); padding:56px 0 40px;
-        background:radial-gradient(900px 380px at 85% -20%, rgba(217,185,138,.22), transparent 65%),
+        background:radial-gradient(900px 380px at 85% -20%, var(--hero-brilho), transparent 65%),
                    linear-gradient(160deg, var(--hero-1), var(--hero-2)); }
-.hero::after { content:""; position:absolute; inset:auto 0 0 0; height:1px; background:linear-gradient(90deg, transparent, rgba(217,185,138,.5), transparent) }
+.hero::after { content:""; position:absolute; inset:auto 0 0 0; height:1px; background:linear-gradient(90deg, transparent, var(--ouro-borda), transparent) }
 .hero.compacto { padding:44px 0 34px }
 .sobre { display:inline-block; font-size:11.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--hero-ouro); margin-bottom:12px }
-.hero h1 { font-family:Montserrat, Inter, sans-serif; font-size:clamp(26px, 4vw, 40px); line-height:1.15; letter-spacing:-.015em; margin:0 0 12px; color:#fff; font-weight:700 }
+.hero h1 { font-family:Montserrat, Inter, sans-serif; font-size:clamp(26px, 4vw, 40px); line-height:1.15; letter-spacing:-.015em; margin:0 0 12px; color:var(--hero-titulo); font-weight:700 }
 .hero .sub { margin:0 0 26px; max-width:720px; color:var(--hero-suave); font-size:15.5px }
 
 .busca { display:flex; align-items:center; gap:10px; max-width:780px; padding:7px 7px 7px 18px; border-radius:12px;
-         background:#fff; border:1px solid rgba(255,255,255,.2); box-shadow:0 12px 32px rgba(0,0,0,.28) }
+         background:#fff; border:1px solid var(--busca-borda); box-shadow:var(--busca-sombra) }
 :root[data-tema="escuro"] .busca { background:var(--superficie-2); border-color:var(--borda-forte) }
-.busca:focus-within { box-shadow:0 0 0 3px rgba(217,185,138,.45), 0 12px 32px rgba(0,0,0,.28) }
+.busca:focus-within { border-color:var(--ouro); box-shadow:0 0 0 3px rgba(217,185,138,.40), var(--busca-sombra) }
 .busca svg.ic { color:#8e8579 }
 .busca input { flex:1; min-width:0; border:0; outline:0; background:transparent; color:#16130e; font:inherit; font-size:16px; padding:11px 0 }
 :root[data-tema="escuro"] .busca input { color:var(--tinta) }
@@ -92,10 +101,10 @@ code { font-family:var(--mono); font-size:12.5px; padding:1px 6px; border-radius
 .botao:hover { filter:brightness(1.07) }
 .exemplos { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:16px }
 .exemplos span { font-size:12px; color:var(--hero-suave); margin-right:4px; letter-spacing:.04em }
-.exemplos button { padding:5px 13px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:var(--hero-texto); font:inherit; font-size:13px; cursor:pointer }
-.exemplos button:hover { border-color:var(--hero-ouro); color:#fff; background:rgba(217,185,138,.14) }
-.numeros { list-style:none; margin:36px 0 0; padding:22px 0 0; border-top:1px solid rgba(255,255,255,.1); display:grid; grid-template-columns:repeat(4, 1fr); gap:20px }
-.numeros b { display:block; font-family:Montserrat, Inter, sans-serif; font-size:22px; color:#fff; font-weight:700; letter-spacing:-.01em }
+.exemplos button { padding:5px 13px; border-radius:999px; border:1px solid var(--chip-borda); background:var(--chip-fundo); color:var(--hero-texto); font:inherit; font-size:13px; cursor:pointer }
+.exemplos button:hover { border-color:var(--hero-ouro); color:var(--chip-hover); background:rgba(217,185,138,.14) }
+.numeros { list-style:none; margin:36px 0 0; padding:22px 0 0; border-top:1px solid var(--hero-linha); display:grid; grid-template-columns:repeat(4, 1fr); gap:20px }
+.numeros b { display:block; font-family:Montserrat, Inter, sans-serif; font-size:22px; color:var(--hero-titulo); font-weight:700; letter-spacing:-.01em }
 .numeros span { font-size:12.5px; color:var(--hero-suave) }
 
 /* ---------- resultados ---------- */
@@ -199,16 +208,16 @@ h3.secao::after { content:""; flex:1; height:1px; background:var(--borda) }
 .ano dd.total { color:var(--ouro); font-size:17px }
 
 /* rodapé */
-.rodape { background:var(--hero-1); color:var(--hero-suave); font-size:13px; margin-top:auto; border-top:1px solid rgba(217,185,138,.22) }
+.rodape { background:var(--rod-fundo); color:var(--rod-texto); font-size:13px; margin-top:auto; border-top:1px solid rgba(217,185,138,.22) }
 .rodape-in { display:grid; grid-template-columns:220px 1fr 1fr; gap:40px; padding-top:40px; padding-bottom:28px }
 .rod-marca { display:flex; gap:12px; align-items:center; align-self:start }
 .rod-marca img { width:36px }
 .rod-marca img { width:40px }
-.rod-marca b { display:block; font-family:Montserrat, Inter, sans-serif; font-weight:800; letter-spacing:.04em; color:#fff; font-size:20px; line-height:1; margin-bottom:4px }
-.rod-marca span { font-family:Montserrat, Inter, sans-serif; font-size:10.5px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--hero-suave) }
+.rod-marca b { display:block; font-family:Montserrat, Inter, sans-serif; font-weight:800; letter-spacing:.04em; color:var(--rod-titulo); font-size:20px; line-height:1; margin-bottom:4px }
+.rod-marca span { font-family:Montserrat, Inter, sans-serif; font-size:10.5px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--rod-texto) }
 .rod-col h4 { margin:0 0 8px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--hero-ouro) }
 .rod-col p { margin:0; line-height:1.65 }
-.rod-base { padding-top:16px; padding-bottom:22px; border-top:1px solid rgba(255,255,255,.08); font-size:12px; color:#8a7f6e }
+.rod-base { padding-top:16px; padding-bottom:22px; border-top:1px solid var(--rod-linha); font-size:12px; color:var(--rod-base) }
 
 /* preço de venda */
 .segmento { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; border-radius:10px; background:var(--realce); border:1px solid var(--borda) }
@@ -225,9 +234,9 @@ span.riscado { text-decoration:line-through; color:var(--fraco); font-weight:500
 
 /* benefícios */
 .filtros { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px }
-.filtros button { padding:7px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:var(--hero-texto); font:inherit; font-size:13px; cursor:pointer }
+.filtros button { padding:7px 14px; border-radius:999px; border:1px solid var(--chip-borda); background:var(--chip-fundo); color:var(--hero-texto); font:inherit; font-size:13px; cursor:pointer }
 .filtros button:hover { border-color:var(--hero-ouro) }
-.filtros button.ativo { background:var(--hero-ouro); border-color:var(--hero-ouro); color:#1b1610; font-weight:600 }
+.filtros button.ativo { background:var(--hero-ouro); border-color:var(--hero-ouro); color:var(--filtro-ativo); font-weight:600 }
 details.anexo { background:var(--superficie); border:1px solid var(--borda); border-radius:var(--raio); box-shadow:var(--sombra); margin-bottom:12px; overflow:hidden }
 details.anexo[open] { border-color:var(--ouro-borda) }
 details.anexo.is[open] { border-color:var(--vermelho-borda) }
